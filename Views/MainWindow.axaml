@@ -1,0 +1,42 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:CalculatorJournal.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="CalculatorJournal.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="CalculatorJournal">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <StackPanel Margin="20" Spacing="10">
+
+        <TextBox Text="{Binding Input}"
+                 Watermark="Введіть вираз (2+2)" />
+
+        <Button Content="Обчислити"
+                Command="{Binding CalculateCommand}" />
+
+        <TextBlock Text="{Binding Result}"
+                   FontSize="18"/>
+
+        <TextBlock Text="Історія:" FontWeight="Bold"/>
+
+        <ListBox ItemsSource="{Binding History}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <TextBlock Text="{Binding Expression}" />
+                        <TextBlock Text="=" />
+                        <TextBlock Text="{Binding Result}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+    </StackPanel>
+
+</Window>
